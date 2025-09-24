@@ -1,0 +1,180 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 200 33% 98%;
+    --foreground: 215 30% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 200 100% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 35% 92%;
+    --secondary-foreground: 215 30% 14%;
+
+    --muted: 210 35% 90%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 189 80% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 200 90% 40%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 200 33% 98%;
+    --sidebar-foreground: 215 30% 14%;
+    --sidebar-primary: 200 100% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 35% 92%;
+    --sidebar-accent-foreground: 215 30% 14%;
+    --sidebar-border: 210 30% 90%;
+    --sidebar-ring: 200 90% 40%;
+
+    /* Chart color tokens */
+    --chart-1: 210 90% 60%;
+    --chart-2: 200 85% 50%;
+    --chart-3: 220 80% 55%;
+    --chart-4: 200 95% 65%;
+    --chart-5: 190 75% 50%;
+  }
+
+  .dark {
+    /* Shifted toward neutral black/blue with higher contrast */
+    --background: 220 18% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 16% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 16% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Bluish, saturated primary for dark surfaces */
+    --primary: 210 90% 56%;
+    --primary-foreground: 210 40% 10%;
+
+    --secondary: 220 14% 14%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 20% 72%;
+
+    --accent: 210 85% 55%;
+    --accent-foreground: 210 40% 10%;
+
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Stronger borders/inputs for clarity */
+    --border: 220 10% 22%;
+    --input: 220 10% 22%;
+    --ring: 210 90% 56%;
+
+    --sidebar-background: 220 18% 6%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 210 90% 56%;
+    --sidebar-primary-foreground: 210 40% 10%;
+    --sidebar-accent: 220 14% 14%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 10% 22%;
+    --sidebar-ring: 210 90% 56%;
+
+    /* Chart color tokens */
+    --chart-1: 199 89% 60%;
+    --chart-2: 189 80% 45%;
+    --chart-3: 200 100% 40%;
+    --chart-4: 210 90% 50%;
+    --chart-5: 170 75% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Subtle professional background gradient */
+    background-image: radial-gradient(1200px 600px at 80% -10%, hsl(var(--primary)/0.06), transparent 60%),
+      radial-gradient(800px 400px at -10% -10%, hsl(var(--accent)/0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+/* Improve focus visibility across the app */
+:where(button, [role="button"], a, input, textarea, select):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--ring)/0.25);
+}
+
+/* Professional scrollbar styling */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary)/0.4);
+  border-radius: 999px;
+  border: 2px solid hsl(var(--muted));
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary)/0.6);
+}
+
+/* Text rendering improvements */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Dark mode background gradients */
+.dark body {
+  background-image: radial-gradient(1000px 500px at 80% -10%, hsl(var(--primary)/0.12), transparent 60%),
+    radial-gradient(700px 350px at -10% -10%, hsl(var(--accent)/0.1), transparent 50%);
+}
+
+/* Dark mode scrollbar */
+.dark *::-webkit-scrollbar-track {
+  background: hsl(var(--sidebar-background));
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary)/0.35);
+  border: 2px solid hsl(var(--sidebar-background));
+}
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary)/0.55);
+}
+
+/* Selection colors */
+::selection {
+  background: hsl(var(--primary)/0.2);
+}
+.dark ::selection {
+  background: hsl(var(--primary)/0.35);
+}
